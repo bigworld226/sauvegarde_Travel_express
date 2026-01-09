@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System - Fichiers joints</title>
+  <link rel="stylesheet" href="../css/styleDossierAfournir.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="title">Student management system</div>
+    <div class="icons">
+        <a href="" class="link"><img src="../image/card-outline.svg" alt=""></a>
+        <a href="" class="link"><img src="../image/chatbubble-outline.svg" alt=""></a>
+        <a href="" class="link"><img src="../image/calendar-number-outline.svg" alt=""></a>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="profile-card">
+      <div class="avatar">ES</div>
+      <h3>SAWADOGO Eliel</h3>
+      <p class="id">Student ID<br><strong>T0001</strong></p>
+
+       <div class="icon-wrapper">
+
+  <a href="#" class="icon-box">
+    <img class="link" src="../image/mail-outline.svg" alt="">
+    <span class="badge_2" id="badge_2">5</span>
+  </a>
+
+  <a href="#" class="icon-box">
+    <img class="link" src="../image/folder-outline.svg" alt="">
+  </a>
+
+</div>
+    </aside>
+
+    <main class="main">
+      <!-- Upload -->
+      <div id="uploadBox" class="upload-box">
+        Cliquez <strong>ici</strong> pour ajouter votre fichier ou faites-le glisser
+        <input id="fileInput" type="file" multiple hidden>
+      </div>
+
+      <!-- Table -->
+      <div class="files-table">
+        <div class="table-header">
+          <h3>Fichiers joints <span id="totalCount">(0)</span></h3>
+
+          <div class="controls">
+            <input id="search" placeholder="Rechercher..." />
+            <button id="filterBtn">Filtrer</button>
+          </div>
+        </div>
+
+        <table id="filesTable">
+          <thead>
+            <tr>
+              <th>Nom du fichier</th>
+              <th>Taille</th>
+              <th>Dernière modification</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- contenu généré par JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="../java_script/DossierAfournirscript.js"></script>
+  
+</body>
+</html>

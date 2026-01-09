@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Student management — Demo</title>
+<link rel="stylesheet" href="../css/stylepageD'acceuil.css">
+</head>
+<body>
+    <div id="intro">
+  <img src="../image/logo.png" alt="Logo Travel Express">
+  <h1>TRAVEL EXPRESS</h1>
+</div>
+<div id="main-content">
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><img src="../image/logo.png" style="width: 60px; height: 40px;"></div>
+    <div>
+      <div style="font-size:15px">TRAVEL EXPRESS</div>
+      <div style="font-size:12px;color:#e0c67a">Student management system</div>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <!-- chat -->
+    <button class="icon-btn" title="Messages" aria-label="Messages">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" >
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <!-- wallet -->
+    <button class="icon-btn" title="Paiements" aria-label="Paiements">
+      <svg class="icon" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="18" cy="12" r="1.6" fill="currentColor"/>
+      </svg>
+    </button>
+    <!-- profile -->
+    <button class="icon-btn" title="Profil" aria-label="Profil">
+      <svg class="icon" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M4.5 20a7.5 7.5 0 0 1 15 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- stats row -->
+  <div class="stats">
+    <div class="stat">
+      <div class="icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M11 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z" stroke="currentColor" stroke-width="1.3"/></svg>
+      </div>
+      <small>Search result</small>
+      <div class="value">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.3"/></svg>
+      </div>
+      <small>Nombre d'étudiants</small>
+      <div class="value">30</div>
+    </div>
+
+    <div class="stat">
+      <div class="icon" aria-hidden="true">
+        <!-- graduation cap -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M2 9l10 5 10-5-10-5-10 5z" stroke="currentColor" stroke-width="1.2"/><path d="M17 12v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+      <small>Licences</small>
+      <div class="value">17</div>
+    </div>
+
+    <div class="stat">
+      <div class="icon" aria-hidden="true">
+        <!-- master icon (tunic mortarboard) -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l10 5-10 5L2 7 12 2z" stroke="currentColor" stroke-width="1.2"/><path d="M12 12v8" stroke="currentColor" stroke-width="1.2"/></svg>
+      </div>
+      <small>Masters</small>
+      <div class="value">10</div>
+    </div>
+
+    <div class="stat">
+      <div class="icon" aria-hidden="true">
+        <!-- document / doctorat -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M8 7h6" stroke="currentColor" stroke-width="1.2"/></svg>
+      </div>
+      <small>Doctorats</small>
+      <div class="value">03</div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div class="controls" role="region" aria-label="Recherche et filtres">
+    <div class="search" title="Rechercher">
+      <img id="search-circule" src="../image/search-circle-outline.svg" alt="">
+      <input id="searchInput" placeholder="Rechercher" />
+    </div>
+    <div class="select" id="selectLevel">Niveau ▾</div>
+    <div class="select" id="selectCity">Ville ▾</div>
+    <button class="btn-add" id="addBtn">Ajouter étudiant ➕</button>
+  </div>
+
+  <!-- table -->
+  <div style="overflow:hidden;border-radius:10px">
+    <table aria-label="Liste étudiants">
+      <thead>
+        <tr>
+          <th>Nom Complet</th>
+          <th>Id</th>
+          <th>Age</th>
+          <th>Genre</th>
+          <th>Niveau</th>
+          <th>Ville</th>
+          <th>Université</th>
+          <th>Frais</th>
+        </tr>
+      </thead>
+      <tbody id="studentsBody">
+        <tr>
+          <td>Sawadogo Eliel</td>
+          <td>T0001</td>
+          <td>19</td>
+          <td>Homme</td>
+          <td>Licence 3</td>
+          <td>Tianjin</td>
+          <td>Tianjin University</td>
+          <td><span class="badge-paid">Soldé</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-hint">Exemple fonctionnel : clique sur "Ajouter étudiant" pour ouvrir un formulaire (modale). Cherche un nom dans la barre pour filtrer.</div>
+</main>
+
+<!-- modal: ajouter et editer -->
+<div id="addModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="card">
+    <h3 style="margin:0 0 8px">Ajouter un étudiant</h3>
+    <form id="studentForm">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input name="name" placeholder="Nom complet" required style="flex:2;padding:8px;border-radius:8px;border:1px solid #ddd" />
+        <input name="id" placeholder="Id" required style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input name="age" placeholder="Age" type="number" required style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+        <select name="gender" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd">
+          <option>Homme</option><option>Femme</option><option>Autre</option>
+        </select>
+        <input name="level" placeholder="Niveau" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <input name="city" placeholder="Ville" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+        <input name="univ" placeholder="Université" style="flex:1;padding:8px;border-radius:8px;border:1px solid #ddd" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" id="cancelAdd" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer">Annuler</button>
+        <button type="submit" style="padding:8px 12px;border-radius:8px;border:0;background:var(--gold-dark);color:#fff;cursor:pointer">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="mousemove"></div>
+</div>
+
+<script src="../java_script/scriptpageD'acceuil.JS"></script>
+
+</body>
+</html>

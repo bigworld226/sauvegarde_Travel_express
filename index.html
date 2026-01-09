@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Travel Express - Gold Edition</title>
+    <link rel="stylesheet" href="./css/stylepagedeDiscussion.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="theme-dark">
+
+    <div id="loginScreen" class="auth-overlay">
+        <div class="auth-card">
+            <div class="wa-logo-container">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <h2 class="gold-text" id="authTitle">TRAVEL EXPRESS</h2>
+            
+            <div class="auth-form">
+                <div class="input-group" id="groupNom" style="display:none;">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="authNom" placeholder="Nom complet">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="authEmail" placeholder="Adresse Email">
+                </div>
+                <div class="input-group" id="groupAge" style="display:none;">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="number" id="authAge" placeholder="Votre âge">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="authPassword" placeholder="Mot de passe">
+                </div>
+                <div class="remember-box" id="rememberMeBox">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Rester connecté</label>
+                </div>
+                <button onclick="window.handleAuthAction()" class="auth-btn" id="mainAuthBtn">SE CONNECTER</button>
+            </div>
+            <p id="errorMsg" class="error-msg" style="display:none;">Erreur d'authentification</p>
+            <p class="auth-switch">
+                <span id="switchText">Pas encore de compte ?</span> 
+                <a href="javascript:void(0)" onclick="window.toggleAuthMode()" id="switchBtn" style="color:var(--gold); font-weight:bold; text-decoration:none; margin-left:5px;">S'inscrire</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="app-wrapper" id="appMain" style="display:none;">
+        
+        <div class="sidebar" id="sidebar">
+            <header class="header-left">
+                <div class="user-profile">
+                    <input type="file" id="avatarInput" style="display:none" onchange="window.changerMonAvatar(this)">
+                    <img id="myAvatar" src="" class="avatar-circle" onclick="document.getElementById('avatarInput').click()">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="window.ouvrirConfig('groupe')" title="Nouveau Groupe"><i class="fas fa-users"></i></button>
+                    <button class="icon-btn" onclick="window.ouvrirConfig('diffusion')" title="Diffusion"><i class="fas fa-bullhorn"></i></button>
+                    <select id="themeSelector" class="theme-select" onchange="window.changerTheme(this.value)">
+                        <option value="theme-dark">🌑 Sombre</option>
+                        <option value="theme-light">☀️ Clair</option>
+                    </select>
+                    <button onclick="window.logout()" class="icon-btn"><i class="fas fa-power-off"></i></button>
+                </div>
+            </header>
+
+            <nav class="nav-tabs-main">
+                <button class="tab-main active" onclick="window.switchTab('discussions')"><i class="fas fa-comment"></i> Chats</button>
+                <button class="tab-main" onclick="window.switchTab('groupes')"><i class="fas fa-users"></i> Groupes</button>
+                <button class="tab-main" onclick="window.switchTab('diffusions')"><i class="fas fa-bullhorn"></i> Diffusions</button>
+            </nav>
+
+            <div id="adminControls" class="admin-nav" style="display: none;">
+                <div class="tabs">
+                    <button class="tab-btn active" id="tabParents">PARENTS</button>
+                    <button class="tab-btn" id="tabEnfants">ÉTUDIANTS</button>
+                </div>
+            </div>
+
+            <div class="chat-list" id="chatList"></div>
+        </div>
+
+        <div class="main-chat" id="mainChat">
+            <header class="header-right" id="chatHeader">
+                <button class="mobile-back" onclick="window.toggleMobileView(false)"><i class="fas fa-arrow-left"></i></button>
+                <div id="chatHeaderTitle" style="flex:1">Sélectionnez une discussion</div>
+            </header>
+
+            <div id="configPanel" class="config-panel" style="display:none;">
+                <div class="config-inner">
+                    <div class="config-top">
+                        <h3 id="configTitle">Configuration</h3>
+                        <button class="close-config" onclick="window.fermerConfig()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="config-input-box">
+                        <input type="text" id="groupNameInput" placeholder="Nom du groupe ou de la liste...">
+                        <button id="btnToggleAll" class="select-all-btn" onclick="window.toggleSelectAll()">Tout sélectionner</button>
+                    </div>
+                    <div id="configGrid" class="config-grid"></div>
+                    <button id="btnConfirmConfig" class="valid-config-btn" onclick="window.validerConfig()">VALIDER</button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messages"></div>
+
+            <div id="replyPreview" class="reply-preview-bar" style="display:none;">
+                <div class="reply-content">
+                    <small id="replySender" style="color:var(--gold); font-weight: bold;"></small>
+                    <div id="replyText" class="truncate"></div>
+                </div>
+                <button onclick="window.annulerReponse()" class="icon-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div id="voiceOverlay" class="voice-overlay" style="display: none;">
+                <div class="vocal-anim">
+                    <div class="pulse-ring"></div>
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <span id="voiceTimer">Enregistrement...</span>
+            </div>
+
+            <footer class="footer-chat">
+                <button class="icon-btn" onclick="window.triggerFileUpload()"><i class="fas fa-paperclip"></i></button>
+                <input type="file" id="fileInput" style="display:none" onchange="window.handleFileUpload(event)">
+                <div class="message-input-wrapper">
+                    <input type="text" id="msgInput" placeholder="Tapez un message" autocomplete="off">
+                </div>
+                <div class="send-actions">
+                    <button id="micBtn" class="icon-btn mic-btn"><i class="fas fa-microphone" id="micIcon"></i></button>
+                    <button id="btnEnvoyer" class="icon-btn send-btn" onclick="window.envoyerMessageAction()" style="display:none;"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="contextMenu" class="wa-context-menu" style="display:none;">
+        <ul>
+            <li onclick="window.prepReply()"><i class="fas fa-reply"></i> Répondre</li>
+            <li id="ctxEditBtn" onclick="window.prepEdit()"><i class="fas fa-edit"></i> Modifier</li>
+            <li class="danger" onclick="window.confirmSuppression()"><i class="fas fa-trash"></i> Supprimer</li>
+        </ul>
+    </div>
+
+    <div id="salonContextMenu" class="wa-context-menu" style="display:none;">
+        <ul>
+            <li class="danger" onclick="window.confirmDeleteSalon()"><i class="fas fa-trash"></i> Supprimer ce salon</li>
+        </ul>
+    </div>
+
+    <script type="module" src="./java_script/pagedeDiscussion.js"></script>
+</body>
+</html>

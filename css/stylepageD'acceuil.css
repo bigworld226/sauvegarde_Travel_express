@@ -1,0 +1,144 @@
+:root{
+    --gold:#c89a2b;
+    --gold-dark:#b4851f;
+    --bg:#f5f6f8;
+    --panel:#fff;
+    --muted:#9a8a6a;
+    --accent:#0db57a;
+    --radius:14px;
+    --shadow: 0 6px 18px rgba(10,10,10,0.08);
+    font-family: Montserrat, sans-serif;
+  }
+  *{box-sizing: border-box}
+  body{margin:0;background:linear-gradient(#f6f7f9,#f1f2f4);color:#222}
+  .topbar{
+    background:#0b0b0b;color:var(--gold);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+  .logo{
+    width:48px;height:48px;border-radius:8px;background:linear-gradient(180deg,var(--gold),var(--gold-dark));
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;
+  }
+  .top-actions{display:flex;gap:18px;align-items:center}
+  .icon-btn{width:44px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+  /* container */
+  .container{max-width:1100px;margin:22px auto;padding:22px;background:var(--panel);border-radius:14px;box-shadow:var(--shadow)}
+  /* stats */
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .stat{
+    background:linear-gradient(180deg,#fff,#fff);
+    flex:1 1 140px;min-width:120px;padding:14px;border-radius:12px;border:2px solid rgba(200,154,43,0.06);
+    display:flex;flex-direction:column;gap:8px;align-items:center;
+  }
+  .stat .value{font-size:22px;font-weight:700;color:var(--gold-dark)}
+  .stat small{font-size:12px;color:var(--muted)}
+  .stat .icon{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:rgba(200,154,43,0.08)}
+  /* controls */
+  .controls{display:flex;gap:10px;align-items:center;margin:10px 0 20px}
+  .search{
+    display:flex;align-items:center;gap:8px;border:1px solid rgba(200,154,43,0.25);
+    padding:10px 12px;border-radius:28px;flex:1;min-width:160px;background:#fff;
+  }
+  .search input{border:0;outline:none;font-size:15px;flex:1}
+  .select{
+    padding:8px 12px;border-radius:20px;border:1px solid rgba(200,154,43,0.18);
+    background:#fff;cursor:pointer;min-width:120px;text-align:center;
+  }
+  .btn-add{background:var(--gold-dark);color:#fff;padding:10px 14px;border-radius:28px;border:0;cursor:pointer;font-weight:700}
+  /* table */
+  table{width:100%;border-collapse:collapse;margin-top:6px}
+  thead th{background:linear-gradient(90deg,var(--gold),var(--gold-dark));color:#fff;padding:12px;border-top-left-radius:10px;border-top-right-radius:10px;text-align:left;font-weight:700}
+  tbody tr{background:#f0d188;border-radius:8px}
+  tbody td{padding:14px;border-bottom:8px solid #eac777;color:#fff;font-weight:600}
+  .badge-paid{background:var(--accent);color:#fff;padding:6px 10px;border-radius:20px;font-weight:700}
+  /* icons inline size */
+  svg.icon{width:20px;height:20px;display:inline-block;vertical-align:middle}
+  /* small responsive */
+  @media (max-width:880px){
+    .stats{flex-direction:column}
+    thead th{font-size:13px}
+  }
+  /* modal */
+  .modal{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);
+  }
+  .modal .card{background:#fff;padding:18px;border-radius:12px;min-width:320px}
+  .modal.show{display:flex}
+  /* footer small */
+  .footer-hint{font-size:13px;color:var(--muted);margin-top:10px}
+
+.mousemove{
+    height: 20px;
+    width: 20px;
+    border:2px solid rgb(112, 111, 111);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 132px;
+    border-radius: 50px;
+    transition: 0.05s ease;
+    background-color: rgb(36, 34, 34);
+    z-index: -100;
+ 
+}
+/*////////////////////////////////////////////////////////////
+/* === Animation du logo Travel Express === */
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 1s ease forwards;
+  animation-delay: 4s;
+}
+
+#intro img {
+  width: 180px;
+  animation: zoomIn 2s ease-in-out;
+}
+
+#intro h1 {
+  color: gold;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-top: 15px;
+  animation: fadeIn 3s ease-in-out;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Contenu masqué tant que l’animation n’est pas finie */
+#main-content {
+  opacity: 0;
+  transition: opacity 1s ease-in;
+}
+
+#main-content.visible {
+  opacity: 1;
+}
+#search-circule{
+  width: 30px;
+  height: 30px;
+}

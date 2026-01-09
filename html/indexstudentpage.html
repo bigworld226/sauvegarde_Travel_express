@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Profil Étudiant - Travel Express</title>
+<link rel="stylesheet" href="../css/indexstudentpage.css">
+</head>
+<body>
+
+<!-- INTRO ANIMATION LOGO -->
+<div id="intro">
+  <img src="../image/logo.png" alt="Logo Travel Express">
+  <h1>TRAVEL EXPRESS</h1>
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div id="main-content" class="hidden">
+
+  <header>
+    <div class="logo-box">
+      <img src="../image/logo.png" alt="Travel Express Logo">
+      <div>
+        <div class="sys-name">TRAVEL EXPRESS</div>
+        <div style="font-size:12px;color:#e0c67a">Student management system</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="icon-btn" title="Messages">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div class="icon-btn" title="Paiements">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <circle cx="18" cy="12" r="1.6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="icon-btn" title="Profil">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="12" cy="8" r="3"/>
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-section">
+    <div class="left">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922506.png" alt="Photo Étudiant">
+      <div class="student-name">SAWADOGO Eliel</div>
+      <div class="student-id">T0001</div>
+      <div class="mail-icon" title="Messages non lus"></div>
+    </div>
+
+    <div class="right">
+      <!-- Sections identiques à ton HTML d’origine -->
+      <div class="section" data-section="name">
+        <div class="section-header">
+          <h3>Nom et prénom(s)</h3>
+          <div class="btn-edit">Modifier</div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Nom</label><span id="nom">SAWADOGO</span></div>
+          <div class="field"><label>Prénom</label><span id="prenom">Eliel Rodrigue</span></div>
+        </div>
+      </div>
+
+      <div class="section" data-section="personal">
+        <div class="section-header">
+          <h3>Détails personnels</h3>
+          <div class="btn-edit">Modifier</div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Genre</label><span id="genre">Homme</span></div>
+          <div class="field"><label>Date de naissance</label><span id="dob">10/05/2006</span></div>
+          <div class="field"><label>Adresse</label><span id="adresse">Ouaga, Dassasgho Secteur 44</span></div>
+        </div>
+      </div>
+
+      <div class="section" data-section="id">
+        <div class="section-header">
+          <h3>Détails d'identification</h3>
+          <div class="btn-edit">Modifier</div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Student ID</label><span id="studid">T0001</span></div>
+          <div class="field"><label>Nationalité</label><span id="nationalite">Burkinabè</span></div>
+          <div class="field"><label>Téléphone</label><span id="tel">+86-109-8235-0494 / +226 67259899 / 01238155</span></div>
+        </div>
+      </div>
+
+      <div class="section" data-section="health">
+        <div class="section-header">
+          <h3>Détails de santé</h3>
+          <div class="btn-edit">Modifier</div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Taille</label><span id="taille">167 cm</span></div>
+          <div class="field"><label>Poids</label><span id="poids">57 Kg</span></div>
+          <div class="field"><label>Antécédents médicaux</label><span id="antecedent">Asthmatique</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h4 id="modalTitle">Modifier</h4>
+      <form id="editForm">
+        <div id="modalFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel">Annuler</button>
+          <button type="submit" class="btn btn-save">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script src="../java_script/indexstudentpage.js"></script>
+</body>
+</html>
